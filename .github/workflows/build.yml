@@ -14,7 +14,14 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn -B package
+      - name: Build (з повторами через ліміти Maven Central)
+        run: |
+          for i in 1 2 3 4 5; do
+            mvn -B -Dmaven.wagon.http.retryHandler.count=5 package && exit 0
+            echo "Спроба $i невдала, чекаю..."
+            sleep $((i * 30))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: MbCombat
