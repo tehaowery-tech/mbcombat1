@@ -1,0 +1,57 @@
+name: MbCombat
+version: 1.0.0
+main: dev.mbcombat.MbCombat
+api-version: '1.20'
+description: Mount & Blade style directional combat
+commands:
+  mbcombat:
+    description: Керування MbCombat
+    usage: /mbcombat <toggle|sensitivity|weapon|weapons|siege|enemyarrow|reload>
+  war:
+    description: Система воєн між командами
+    usage: /war help
+    permission: mbcombat.admin
+  me:
+    description: Дія від першої особи
+    usage: /me <дія>
+  do:
+    description: Опис обставин
+    usage: /do <текст>
+  try:
+    description: Спроба дії
+    usage: /try <дія>
+  w:
+    description: Шепіт
+    usage: /w <текст>
+  s:
+    description: Крик
+    usage: /s <текст>
+  b:
+    description: Локальний OOC-чат
+    usage: /b <текст>
+  roll:
+    description: Кидок кубика
+    usage: /roll [макс|NdM]
+  report:
+    description: Повідомлення адміністрації
+    usage: /report <текст>
+  f:
+    description: Чат команди
+    usage: /f <текст>
+  fb:
+    description: OOC-чат команди
+    usage: /fb <текст>
+  rp:
+    description: Підказки RP-команд
+    usage: /rp
+  reports:
+    description: Журнал репортів (для адмінів)
+    usage: /reports [list|all|tp <id>|close <id>|reopen <id>]
+    permission: mbcombat.admin
+permissions:
+  mbcombat.admin:
+    description: Перезавантаження конфігу
+    default: op
+  mbcombat.siege.use:
+    description: Користуватись облоговою технікою
+    default: true
